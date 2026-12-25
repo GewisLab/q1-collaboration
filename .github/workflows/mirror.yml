@@ -1,0 +1,45 @@
+name: Mirror from AtomGit
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-from-atomgit-q1-collaboration
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch AtomGit primary
+        run: |
+          git remote remove atomgit 2>/dev/null || true
+          git remote add atomgit https://atomgit.com/GewisLab/q1-collaboration.git
+          git fetch --no-tags atomgit "+refs/heads/main:refs/remotes/atomgit/main"
+          git fetch --no-tags origin "main:refs/remotes/origin/main"
+      - name: Build English-default mirror tree
+        run: |
+          git checkout -B mirror-sync "refs/remotes/atomgit/main"
+          if [ -f README.en.md ]; then
+            if [ -f README.md ]; then cp README.md README.zh.md; fi
+            cp README.en.md README.md
+          fi
+          git add -A
+      - name: Push if changed
+        run: |
+          if git diff --cached --quiet "refs/remotes/origin/main"; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "GewisLab Mirror Bot"
+          git config user.email "1832259@aliyun.com"
+          git commit -m "mirror: sync from AtomGit"
+          git push origin "HEAD:main" --force
