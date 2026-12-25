@@ -44,7 +44,7 @@ Q1 协作中心：路线图、任务认领、协作者与测试资源支持。
 
 我们欢迎短期 GPU/NPU 测试时间、CPU runner、模型 API credits，以及机构科研合作。支持用于代码审计、数值分析、文档和实验验证。具体需求与交付以 Issue 或正式合作说明为准。
 
-详见 [协作与支持指南](docs/COLLABORATION.md) 和 [路线图](ROADMAP.md)。
+详见 [协作与支持指南](docs/COLLABORATION.md)、[路线图](ROADMAP.md) 和 [维护说明](MAINTENANCE.md)。
 
 ## 许可
 

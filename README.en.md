@@ -34,7 +34,7 @@ Open an issue with the task, available time, and required hardware. Code review,
 
 We welcome short-term GPU/NPU time, CPU runners, model API credits, and institutional research collaboration. Please do not post credentials in public issues.
 
-See the [collaboration guide](docs/COLLABORATION.md) and [roadmap](ROADMAP.md).
+See the [collaboration guide](docs/COLLABORATION.md), [roadmap](ROADMAP.md), and [maintenance notes](MAINTENANCE.md).
 
 ## License
 
