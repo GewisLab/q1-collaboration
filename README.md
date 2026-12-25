@@ -1,51 +1,41 @@
 # q1-collaboration
 
-Q1 协作中心：路线图、任务认领、协作者与测试资源支持。
+Q1 collaboration hub: roadmap, task claims, contributors, and test-resource support.
 
-代码与精度证据仍在 [q1-task-bench](https://github.com/GewisLab/q1-task-bench)。本仓库只负责协作，不复制训练代码、模型权重或官方资产。
+Code and precision evidence live in [q1-task-bench](https://github.com/GewisLab/q1-task-bench). This repository does not duplicate training code, weights, or official assets.
 
-- 主仓（提交）：[AtomGit / GewisLab/q1-collaboration](https://atomgit.com/GewisLab/q1-collaboration)
-- 镜像（Issue / Discussion）：[GitHub / GewisLab/q1-collaboration](https://github.com/GewisLab/q1-collaboration)
-- 维护者：GewisLab · [@hackerjackL](https://github.com/hackerjackL)
+- Primary repository (commits): [AtomGit / GewisLab/q1-collaboration](https://atomgit.com/GewisLab/q1-collaboration)
+- Mirror (issues and discussion): [GitHub / GewisLab/q1-collaboration](https://github.com/GewisLab/q1-collaboration)
+- Maintainer: GewisLab · [@hackerjackL](https://github.com/hackerjackL)
 
-## 我们在做什么
+## Goals
 
-围绕启元 Q1，构建可复现的 GPU/NPU 对标和固定 Q1 混合动力学：
+- Reproducible GPU/NPU benchmarks and replayable precision logs;
+- NPU policy, PPO, ONNX, and rigid-body dynamics operators;
+- A staged path from operator parity to hybrid physics and end-to-end validation;
+- Small upstream PRs for generic capabilities.
 
-- 统一 benchmark 与可重放精度日志；
-- NPU policy、PPO、ONNX 和刚体动力学算子；
-- 从算子对账逐步推进到混合物理和端到端验收；
-- 通用能力以小 PR 贡献给官方栈。
+Operator results are not full NPU physics. Warp CPU replay is not NPU dynamics. Mass Matrix is currently slower than MuJoCo CPU.
 
-当前边界：算子级结果不等于完整 NPU 物理；Warp CPU 重放不等于 NPU 动力学；Mass Matrix 仍慢于 MuJoCo CPU。
+## Tasks
 
-## 任务认领
-
-| 任务 | 类型 | 状态 |
+| Task | Type | Status |
 |---|---|---|
-| 动力学算子输入契约与非法输入测试 | CPU / Python | 可开始 |
-| 从黄金轨迹抽取非 reset 状态做算子对账 | CPU / MuJoCo | 可开始 |
-| 分离 kernel、API、分配与传输性能口径 | Python / Profiling | 可开始 |
-| 无接触混合物理步：FK → RNEA → integration → obs/reward | NPU / Physics | 讨论中 |
-| GPU/NPU 同 checkpoint、同动作、多 seed 复评 | GPU + NPU | 需要测试资源 |
-| 设备抽象、benchmark schema、parity 工具上游小 PR | 上游协作 | 讨论中 |
+| Dynamics input contracts and invalid-input tests | CPU / Python | Open |
+| Operator parity on non-reset golden trajectory states | CPU / MuJoCo | Open |
+| Separate kernel, API, allocation, and transfer timings | Python / Profiling | Open |
+| Contact-free hybrid step: FK → RNEA → integration → obs/reward | NPU / Physics | Discussion |
+| Paired GPU/NPU evaluation with identical checkpoints and actions | GPU + NPU | Needs resources |
+| Small upstream PRs for device abstraction, benchmark schema, and parity tools | Upstream | Discussion |
 
-请在 Issue 中说明希望参与的任务、可投入时间和所需硬件。代码审查、复现实验和文档同样重要。
+Open an issue with the task, available time, and required hardware. Code review, reproduction, and documentation are equally welcome.
 
-## 如何参与
+## Collaboration and support
 
-1. 先开 Issue，描述问题、复现步骤、环境与预期结果。
-2. 小改动通过 PR 合入；AtomGit 是代码主仓，GitHub 用于公开讨论和镜像。
-3. 精度结论必须附版本、输入、命令和原始日志。
-4. 不在公开 Issue 中分享 API key、token 或账号密码。
-5. 机构算力或赞助请通过正式合作渠道沟通。
+We welcome short-term GPU/NPU time, CPU runners, model API credits, and institutional research collaboration. Please do not post credentials in public issues.
 
-## 算力与模型 API 支持
+See the [collaboration guide](docs/COLLABORATION.md), [roadmap](ROADMAP.md), and [maintenance notes](MAINTENANCE.md).
 
-我们欢迎短期 GPU/NPU 测试时间、CPU runner、模型 API credits，以及机构科研合作。支持用于代码审计、数值分析、文档和实验验证。具体需求与交付以 Issue 或正式合作说明为准。
+## License
 
-详见 [协作与支持指南](docs/COLLABORATION.md)、[路线图](ROADMAP.md) 和 [维护说明](MAINTENANCE.md)。
-
-## 许可
-
-本仓库原创文档采用 [Apache-2.0](LICENSE)。引用项目遵守各自许可；官方 Q1 资产不在本仓库重新分发。
+Original documentation is [Apache-2.0](LICENSE). Referenced projects retain their licenses. Official Q1 assets are not redistributed here.
